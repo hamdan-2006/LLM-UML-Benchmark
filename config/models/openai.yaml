@@ -1,0 +1,8 @@
+provider: openai
+model_id: gpt-4.1
+api_key_environment_variable: OPENAI_API_KEY
+temperature: 0.2
+top_p: 1.0
+max_output_tokens: 4096
+image_detail: high
+runs_per_case: 1

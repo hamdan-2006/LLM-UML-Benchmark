@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagram_id",
+    "diagram_type",
+    "classes",
+    "relationships",
+    "functional_requirements"
+  ],
+  "properties": {
+    "diagram_id": {
+      "type": "string",
+      "pattern": "^CL[0-9]{3}$"
+    },
+    "diagram_type": {
+      "const": "Class"
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "attributes",
+          "operations"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "target",
+          "type",
+          "label",
+          "source_multiplicity",
+          "target_multiplicity"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "association",
+              "aggregation",
+              "composition",
+              "dependency",
+              "inheritance",
+              "realization"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "source_multiplicity": {
+            "type": "string"
+          },
+          "target_multiplicity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FR[0-9]+$"
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

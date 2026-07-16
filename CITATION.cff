@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "LLM–UML Benchmark v1.0"
+message: "Please cite this benchmark and its associated paper when using the dataset, software, schemas, prompts, or evaluation framework."
+type: software
+authors:
+  - family-names: "Alabsi"
+    given-names: "Hamdan"
+version: "1.0.0"
+date-released: 2026-07-15
+repository-code: https://github.com/hamdan-2006/LLM-UML-Benchmark
+license: MIT
+abstract: >-
+  A reproducible, multi-provider benchmark for evaluating multimodal large
+  language model understanding of use case, class, and sequence diagrams.
+keywords:
+  - artificial intelligence
+  - benchmark
+  - large language models
+  - multimodal models
+  - software engineering
+  - UML

@@ -1,0 +1,8 @@
+provider: gemini
+model_id: gemini-3.1-pro-preview
+api_key_environment_variable: GOOGLE_API_KEY
+
+temperature: 0.2
+top_p: 1.0
+max_output_tokens: 8192
+runs_per_case: 1

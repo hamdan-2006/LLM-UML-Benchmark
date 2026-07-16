@@ -1,0 +1,8 @@
+provider: claude
+model_id: claude-sonnet-5
+api_key_environment_variable: ANTHROPIC_API_KEY
+
+temperature: provider_default
+top_p: provider_default
+max_output_tokens: 8192
+runs_per_case: 1

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagram_id",
+    "diagram_type",
+    "actors",
+    "use_cases",
+    "associations",
+    "include_relationships",
+    "extend_relationships",
+    "generalizations",
+    "functional_requirements"
+  ],
+  "properties": {
+    "diagram_id": {
+      "type": "string",
+      "pattern": "^UC[0-9]{3}$"
+    },
+    "diagram_type": {
+      "const": "UseCase"
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "use_cases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actor",
+          "use_case"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "use_case": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "include_relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "base",
+          "included"
+        ],
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "included": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extend_relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "extension",
+          "base"
+        ],
+        "properties": {
+          "extension": {
+            "type": "string"
+          },
+          "base": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "generalizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "specialized",
+          "general"
+        ],
+        "properties": {
+          "specialized": {
+            "type": "string"
+          },
+          "general": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FR[0-9]+$"
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "diagram_type",
+    "system_name",
+    "system_description",
+    "functional_requirements"
+  ],
+  "additionalProperties": true
+}

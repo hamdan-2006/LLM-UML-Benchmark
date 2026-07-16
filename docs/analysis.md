@@ -1,0 +1,348 @@
+# Statistical Analysis and Reporting
+
+## Overview
+
+The LLM-UML Benchmark includes a reproducible statistical analysis pipeline
+that summarizes benchmark performance after Task 1 experiments have been
+completed and evaluated.
+
+The analysis pipeline reads the evaluated benchmark outputs, computes
+descriptive statistics and inferential tests, generates publication-quality
+figures, produces the benchmark leaderboard, and exports manuscript-ready
+tables. All statistical analyses reported in the accompanying paper are
+generated automatically from the experiment outputs.
+
+The analysis script is located at:
+
+```text
+scripts/analyze_experiments.py
+```
+
+---
+
+# Input Requirements
+
+The analyzer expects one completed **full Task 1 experiment** for each
+supported model.
+
+Each experiment directory must contain:
+
+```text
+assessment/
+├── case_assessment.csv
+└── model_assessment.json
+```
+
+The experiment directory must follow the naming pattern
+
+```text
+*_task1_full_*
+```
+
+The benchmark currently expects one completed run for each supported model:
+
+- GPT-4.1
+- Claude Sonnet 5
+- Gemini 3.1 Pro Preview
+
+---
+
+# Running the Analysis
+
+From the repository root:
+
+```bash
+python -m scripts.analyze_experiments \
+    --experiments experiments \
+    --output reproduced_analysis
+```
+
+Windows PowerShell:
+
+```powershell
+python -m scripts.analyze_experiments --experiments experiments --output reproduced_analysis
+```
+
+---
+
+# Benchmark Structure
+
+Task 1 contains
+
+- 30 Use Case diagrams
+- 30 Class diagrams
+- 30 Sequence diagrams
+
+for a total of
+
+```text
+90 benchmark cases
+```
+
+Each benchmark case is evaluated by every model.
+
+For three models this produces
+
+```text
+90 diagrams × 3 models = 270 model-case observations
+```
+
+The benchmark case is the paired experimental unit for all statistical tests.
+
+---
+
+# UML Understanding Assessment Framework (UUAF)
+
+Task 1 evaluates six benchmark measures.
+
+## Structural Understanding
+
+Measures recognition of UML entities and structural elements.
+
+Examples include
+
+- actors
+- classes
+- objects
+- attributes
+- operations
+- messages
+
+---
+
+## Relationship Understanding
+
+Measures correctness of UML relationships.
+
+Examples include
+
+- associations
+- inheritance
+- include
+- extend
+- dependencies
+- message participants
+
+---
+
+## Behavioral Understanding
+
+Measures preservation of interaction behavior.
+
+Examples include
+
+- message ordering
+- activation flow
+- combined fragments
+- loops
+- alternatives
+- interaction semantics
+
+Behavioral Understanding is defined only for UML Sequence diagrams.
+
+Consequently, Behavioral analyses use the 30 Sequence diagrams rather than
+the complete 90-case benchmark.
+
+---
+
+## Functional Understanding
+
+Measures agreement between generated functional requirements and the
+expert-developed gold standard.
+
+Evaluation is performed using deterministic matching.
+
+---
+
+## Representation Quality
+
+Measures whether generated outputs are suitable for automated evaluation.
+
+Representation Quality consists of
+
+- JSON validity
+- schema validity
+- required-field completeness
+
+---
+
+## Overall UML Understanding Score
+
+The Overall Composite UUAF Score is computed as the arithmetic mean of the
+five UUAF dimensions.
+
+---
+
+# Statistical Analysis
+
+## Descriptive Statistics
+
+The analyzer computes
+
+- mean
+- standard deviation
+- median
+- minimum
+- maximum
+
+for every UUAF dimension and model.
+
+---
+
+## Friedman Test
+
+The primary inferential analysis uses the Friedman test because every UML
+diagram is evaluated by every model.
+
+The Friedman test evaluates whether statistically significant differences
+exist among the models while accounting for the paired benchmark design.
+
+The benchmark reports
+
+- chi-square statistic
+- degrees of freedom
+- p-value
+
+---
+
+## Effect Size
+
+Kendall's W is reported as the omnibus effect-size measure.
+
+The effect size is computed as
+
+\[
+W=\frac{\chi^2}{N(k-1)}
+\]
+
+where
+
+- \(N\) is the number of paired benchmark cases
+- \(k\) is the number of evaluated models
+
+---
+
+## Pairwise Comparisons
+
+When appropriate, pairwise comparisons are performed using the Wilcoxon
+signed-rank test.
+
+Because three pairwise comparisons are conducted, Holm correction is applied
+to control the familywise error rate.
+
+The analyzer reports
+
+- raw p-value
+- Holm-adjusted p-value
+- matched-pairs rank-biserial correlation
+
+---
+
+# Analysis Subsets
+
+The analyzer performs Friedman analyses for
+
+- Overall Composite UUAF Score
+- Structural Understanding
+- Relationship Understanding
+- Behavioral Understanding
+- Functional Understanding
+- Representation Quality
+
+Behavioral Understanding is evaluated using the 30 Sequence diagrams.
+
+The remaining UUAF dimensions are evaluated across all 90 benchmark cases.
+
+The analyzer additionally computes Overall Composite UUAF analyses for
+
+- Use Case diagrams
+- Class diagrams
+- Sequence diagrams
+
+and separately for
+
+- Low complexity
+- Medium complexity
+- High complexity
+
+---
+
+# Generated Results
+
+The analysis creates
+
+```reproduced_analysis
+results/
+├── combined_case_results.csv
+├── model_level_results.csv
+├── descriptive_statistics_overall.csv
+├── means_by_diagram_type.csv
+├── means_by_complexity.csv
+├── friedman_tests.csv
+├── pairwise_wilcoxon_holm.csv
+├── table4_principal_tests.csv
+└── leaderboard.csv
+```
+
+---
+
+# Generated Figures
+
+Publication-quality figures are generated in PNG and PDF formats.
+
+```reproduced_analysis
+plots/
+├── figure5_overall_composite_uuaf_scores
+├── figure6_uuaf_dimension_profile
+├── figure7_performance_by_diagram_type
+└── figure8_performance_by_complexity
+```
+
+These figures correspond directly to the figures presented in the benchmark
+paper.
+
+---
+
+# Benchmark Leaderboard
+
+The leaderboard ranks models according to the Overall Composite UUAF Score.
+
+The leaderboard is automatically generated after every completed benchmark
+analysis.
+
+---
+
+# Reproducibility
+
+The benchmark analysis is deterministic.
+
+Given identical
+
+- benchmark cases
+- gold standards
+- model outputs
+- evaluation results
+
+the analysis pipeline will reproduce identical
+
+- descriptive statistics
+- statistical tests
+- effect sizes
+- leaderboard
+- manuscript tables
+- publication figures
+
+This design ensures that benchmark evaluation remains transparent,
+reproducible, and directly comparable across future benchmark releases.
+
+---
+
+# Current Scope
+
+Version 1.0 implements the complete analysis pipeline for
+
+**Task 1 — Diagram-to-Structured UML.**
+
+Future benchmark releases will extend the analysis framework to additional
+benchmark tasks while maintaining the same reproducible statistical
+methodology.

@@ -1,0 +1,13 @@
+# Runtime dependencies. pyproject.toml is the authoritative package specification.
+anthropic>=0.40
+google-genai>=1.0
+jsonschema>=4.23
+openai>=1.60
+PyYAML>=6.0
+python-dotenv>=1.0
+matplotlib>=3.9
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+jsonschema>=4.23
+Pillow>=11.0

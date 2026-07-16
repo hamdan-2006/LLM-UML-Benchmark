@@ -1,0 +1,6 @@
+def usecase(g):
+ e=len(g.get("actors",[]))+len(g.get("use_cases",[])); r=sum(len(g.get(k,[])) for k in ["associations","include_relationships","extend_relationships","generalizations"]); return {"num_actors":len(g.get("actors",[])),"num_use_cases":len(g.get("use_cases",[])),"num_associations":len(g.get("associations",[])),"num_include":len(g.get("include_relationships",[])),"num_extend":len(g.get("extend_relationships",[])),"num_generalizations":len(g.get("generalizations",[])),"num_entities":e,"num_relationships":r,"structural_density":r/e if e else 0.0,"num_requirements":len(g.get("functional_requirements",[]))}
+def class_diagram(g):
+ c=g.get("classes",[]); r=g.get("relationships",[]); return {"num_classes":len(c),"num_attributes":sum(len(x.get("attributes",[])) for x in c),"num_operations":sum(len(x.get("operations",[])) for x in c),"num_relationships":len(r),"structural_density":len(r)/len(c) if c else 0.0,"num_requirements":len(g.get("functional_requirements",[]))}
+def sequence(g):
+ p=g.get("participants",[]); m=g.get("messages",[]); return {"num_participants":len(p),"num_messages":len(m),"num_fragments":len(g.get("combined_fragments",[])),"structural_density":len(m)/len(p) if p else 0.0,"num_requirements":len(g.get("functional_requirements",[]))}

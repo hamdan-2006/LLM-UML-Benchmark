@@ -1,0 +1,41 @@
+{
+  "package": "LLM-UML Benchmark v1.0 documentation",
+  "benchmark_version": "1.0",
+  "implemented_task": "Task 1 \u2014 Diagram to Structured UML JSON",
+  "diagram_types": [
+    "UseCase",
+    "Class",
+    "Sequence"
+  ],
+  "files": [
+    "BENCHMARK_SPEC.md",
+    "CHANGELOG.md",
+    "CITATION.md",
+    "CODE_OF_CONDUCT.md",
+    "COMPLEXITY.md",
+    "CONTRIBUTING.md",
+    "DATASET_SPEC.md",
+    "EVALUATION_FRAMEWORK_V2.md",
+    "EVALUATION_PROTOCOL.md",
+    "EXPERIMENT_CONTROLS.md",
+    "FAQ.md",
+    "GOLD_STANDARD.md",
+    "JSON_SCHEMA.md",
+    "LEADERBOARD.md",
+    "METRICS.md",
+    "PROMPTS.md",
+    "QUICK_START.md",
+    "README.md",
+    "RELEASE_VALIDATION.md",
+    "REPOSITORY_ARCHITECTURE.md",
+    "REPRODUCIBILITY.md",
+    "TASK1_PROTOCOL.md",
+    "TASKS.md",
+    "VERSIONING.md"
+  ],
+  "removed_legacy_files": [
+    "MIGRATION_REPORT.md",
+    "DIRECTORY_STRUCTURE.md"
+  ],
+  "notes": "EVALUATION_FRAMEWORK_V2.md retains its legacy filename while the benchmark remains Version 1.0."
+}

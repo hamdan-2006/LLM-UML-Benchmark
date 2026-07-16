@@ -1,0 +1,91 @@
+diagram_id,common_case_id,diagram_type,domain,complexity,num_requirements,num_entities,num_relationships,structural_density
+CL001,CASE001,Class,Library,Low,4,2,1,0.5
+SQ001,CASE001,Sequence,Library,Low,4,3,4,1.3333333333333333
+UC001,CASE001,UseCase,Library,Low,3,3,2,0.6666666666666666
+CL002,CASE002,Class,Healthcare,Low,4,2,1,0.5
+SQ002,CASE002,Sequence,Healthcare,Low,4,3,4,1.3333333333333333
+UC002,CASE002,UseCase,Healthcare,Low,3,3,2,0.6666666666666666
+CL003,CASE003,Class,Education,Low,4,2,1,0.5
+SQ003,CASE003,Sequence,Education,Low,4,3,8,2.6666666666666665
+UC003,CASE003,UseCase,Education,Low,3,3,2,0.6666666666666666
+CL004,CASE004,Class,Retail,Low,4,2,1,0.5
+SQ004,CASE004,Sequence,Retail,Low,4,3,8,2.6666666666666665
+UC004,CASE004,UseCase,Retail,Low,3,3,2,0.6666666666666666
+CL005,CASE005,Class,Banking,Low,4,2,1,0.5
+SQ005,CASE005,Sequence,Banking,Low,4,3,4,1.3333333333333333
+UC005,CASE005,UseCase,Banking,Low,3,3,2,0.6666666666666666
+CL006,CASE006,Class,Transportation,Low,4,2,1,0.5
+SQ006,CASE006,Sequence,Transportation,Low,4,3,8,2.6666666666666665
+UC006,CASE006,UseCase,Transportation,Low,3,3,2,0.6666666666666666
+CL007,CASE007,Class,Hospitality,Low,4,2,1,0.5
+SQ007,CASE007,Sequence,Hospitality,Low,4,3,8,2.6666666666666665
+UC007,CASE007,UseCase,Hospitality,Low,3,3,2,0.6666666666666666
+CL008,CASE008,Class,Human Resources,Low,4,2,1,0.5
+SQ008,CASE008,Sequence,Human Resources,Low,4,3,4,1.3333333333333333
+UC008,CASE008,UseCase,Human Resources,Low,3,3,2,0.6666666666666666
+CL009,CASE009,Class,Food Service,Low,4,2,1,0.5
+SQ009,CASE009,Sequence,Food Service,Low,4,3,8,2.6666666666666665
+UC009,CASE009,UseCase,Food Service,Low,3,3,2,0.6666666666666666
+CL010,CASE010,Class,Event Management,Low,4,2,1,0.5
+SQ010,CASE010,Sequence,Event Management,Low,4,3,8,2.6666666666666665
+UC010,CASE010,UseCase,Event Management,Low,3,3,2,0.6666666666666666
+CL011,CASE011,Class,Library,Medium,4,4,3,0.75
+SQ011,CASE011,Sequence,Library,Medium,4,5,8,1.6
+UC011,CASE011,UseCase,Library,Medium,5,7,5,0.7142857142857143
+CL012,CASE012,Class,Healthcare,Medium,4,4,3,0.75
+SQ012,CASE012,Sequence,Healthcare,Medium,4,5,7,1.4
+UC012,CASE012,UseCase,Healthcare,Medium,5,7,5,0.7142857142857143
+CL013,CASE013,Class,Education,Medium,4,4,3,0.75
+SQ013,CASE013,Sequence,Education,Medium,4,5,8,1.6
+UC013,CASE013,UseCase,Education,Medium,5,8,6,0.75
+CL014,CASE014,Class,Retail,Medium,4,4,3,0.75
+SQ014,CASE014,Sequence,Retail,Medium,4,5,8,1.6
+UC014,CASE014,UseCase,Retail,Medium,5,7,6,0.8571428571428571
+CL015,CASE015,Class,Banking,Medium,4,4,3,0.75
+SQ015,CASE015,Sequence,Banking,Medium,4,5,10,2.0
+UC015,CASE015,UseCase,Banking,Medium,5,7,6,0.8571428571428571
+CL016,CASE016,Class,Transportation,Medium,4,4,3,0.75
+SQ016,CASE016,Sequence,Transportation,Medium,4,5,8,1.6
+UC016,CASE016,UseCase,Transportation,Medium,5,8,7,0.875
+CL017,CASE017,Class,Hospitality,Medium,4,4,3,0.75
+SQ017,CASE017,Sequence,Hospitality,Medium,4,5,7,1.4
+UC017,CASE017,UseCase,Hospitality,Medium,5,8,6,0.75
+CL018,CASE018,Class,Human Resources,Medium,4,4,3,0.75
+SQ018,CASE018,Sequence,Human Resources,Medium,4,5,9,1.8
+UC018,CASE018,UseCase,Human Resources,Medium,5,9,7,0.7777777777777778
+CL019,CASE019,Class,Food Service,Medium,4,4,3,0.75
+SQ019,CASE019,Sequence,Food Service,Medium,4,5,8,1.6
+UC019,CASE019,UseCase,Food Service,Medium,5,7,5,0.7142857142857143
+CL020,CASE020,Class,Event Management,Medium,4,4,3,0.75
+SQ020,CASE020,Sequence,Event Management,Medium,4,5,7,1.4
+UC020,CASE020,UseCase,Event Management,Medium,5,8,6,0.75
+CL021,CASE021,Class,Library,High,6,10,10,1.0
+SQ021,CASE021,Sequence,Library,High,6,7,11,1.5714285714285714
+UC021,CASE021,UseCase,Library,High,6,15,15,1.0
+CL022,CASE022,Class,Healthcare,High,6,10,10,1.0
+SQ022,CASE022,Sequence,Healthcare,High,6,7,13,1.8571428571428572
+UC022,CASE022,UseCase,Healthcare,High,7,16,17,1.0625
+CL023,CASE023,Class,Education,High,6,11,10,0.9090909090909091
+SQ023,CASE023,Sequence,Education,High,6,7,13,1.8571428571428572
+UC023,CASE023,UseCase,Education,High,8,18,15,0.8333333333333334
+CL024,CASE024,Class,Retail,High,6,11,11,1.0
+SQ024,CASE024,Sequence,Retail,High,7,8,16,2.0
+UC024,CASE024,UseCase,Retail,High,7,18,18,1.0
+CL025,CASE025,Class,Banking,High,6,11,10,0.9090909090909091
+SQ025,CASE025,Sequence,Banking,High,6,8,15,1.875
+UC025,CASE025,UseCase,Banking,High,6,17,17,1.0
+CL026,CASE026,Class,Transportation,High,6,11,10,0.9090909090909091
+SQ026,CASE026,Sequence,Transportation,High,6,8,16,2.0
+UC026,CASE026,UseCase,Transportation,High,6,17,17,1.0
+CL027,CASE027,Class,Hospitality,High,6,10,9,0.9
+SQ027,CASE027,Sequence,Hospitality,High,7,8,12,1.5
+UC027,CASE027,UseCase,Hospitality,High,7,17,16,0.9411764705882353
+CL028,CASE028,Class,Human Resources,High,6,10,10,1.0
+SQ028,CASE028,Sequence,Human Resources,High,7,8,12,1.5
+UC028,CASE028,UseCase,Human Resources,High,7,17,14,0.8235294117647058
+CL029,CASE029,Class,Food Service,High,6,11,10,0.9090909090909091
+SQ029,CASE029,Sequence,Food Service,High,7,9,15,1.6666666666666667
+UC029,CASE029,UseCase,Food Service,High,7,17,16,0.9411764705882353
+CL030,CASE030,Class,Event Management,High,6,11,12,1.0909090909090908
+SQ030,CASE030,Sequence,Event Management,High,7,8,13,1.625
+UC030,CASE030,UseCase,Event Management,High,7,17,18,1.0588235294117647

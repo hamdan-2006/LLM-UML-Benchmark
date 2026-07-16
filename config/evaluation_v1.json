@@ -1,0 +1,25 @@
+{
+  "benchmark_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "prompt_version": "1.0.0",
+  "evaluation_version": "1.0.0",
+  "requirement_matching": "exact_after_normalization",
+  "normalization": {
+    "unicode": true,
+    "casefold": true,
+    "collapse_whitespace": true,
+    "canonical_arrows": true,
+    "canonical_multiplicity": true,
+    "synonym_mapping": false,
+    "embedding_matching": false,
+    "llm_judge": false
+  },
+  "aggregation": {
+    "composite": "unweighted_mean_of_applicable_dimensions",
+    "behavioral_not_applicable_for": [
+      "UseCase",
+      "Class"
+    ]
+  }
+}

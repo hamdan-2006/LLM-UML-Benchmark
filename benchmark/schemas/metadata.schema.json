@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "common_case_id",
+    "diagram_type",
+    "domain",
+    "complexity",
+    "version",
+    "related"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(UC|CL|SQ)[0-9]{3}$"
+    },
+    "common_case_id": {
+      "type": "string",
+      "pattern": "^CASE[0-9]{3}$"
+    },
+    "diagram_type": {
+      "enum": [
+        "UseCase",
+        "Class",
+        "Sequence"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "complexity": {
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "related": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    }
+  }
+}

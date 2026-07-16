@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagram_id",
+    "diagram_type",
+    "participants",
+    "messages",
+    "combined_fragments",
+    "functional_requirements"
+  ],
+  "properties": {
+    "diagram_id": {
+      "type": "string",
+      "pattern": "^SQ[0-9]{3}$"
+    },
+    "diagram_type": {
+      "const": "Sequence"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "sender",
+          "receiver",
+          "message",
+          "type"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sender": {
+            "type": "string"
+          },
+          "receiver": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "synchronous",
+              "asynchronous",
+              "return",
+              "self",
+              "create",
+              "destroy"
+            ]
+          }
+        }
+      }
+    },
+    "combined_fragments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "condition",
+          "else_condition"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "alt",
+              "opt",
+              "loop",
+              "par",
+              "break",
+              "critical"
+            ]
+          },
+          "condition": {
+            "type": "string"
+          },
+          "else_condition": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FR[0-9]+$"
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

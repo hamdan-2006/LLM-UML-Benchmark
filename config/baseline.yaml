@@ -1,0 +1,19 @@
+experiment:
+  name: diagram_to_json_baseline
+  runs_per_case: 1
+dataset:
+  index: benchmark/index/index.csv
+  diagram_types: [UseCase, Class, Sequence]
+  complexities: [Low, Medium, High]
+  case_ids: []
+model:
+  provider: dry_run
+  model_id: deterministic-baseline
+  temperature: 0.0
+  top_p: 1.0
+  max_output_tokens: 4096
+prompt:
+  template: prompts/diagram_to_json.md
+  version: "1.0"
+output:
+  root: experiments

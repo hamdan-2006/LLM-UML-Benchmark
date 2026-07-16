@@ -1,0 +1,18 @@
+{
+  "name": "LLM-UML Benchmark",
+  "version": "1.0.0",
+  "status": "release-candidate",
+  "storage_model": "common-case-centered",
+  "total_diagrams": 90,
+  "total_common_cases": 30,
+  "counts_by_type": {
+    "UseCase": 30,
+    "Class": 30,
+    "Sequence": 30
+  },
+  "counts_by_complexity": {
+    "Low": 30,
+    "Medium": 30,
+    "High": 30
+  }
+}

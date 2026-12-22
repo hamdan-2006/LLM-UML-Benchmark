@@ -24,6 +24,8 @@ The runner MUST provide exactly:
 
 The runner MUST NOT expose PlantUML source, metadata, gold standard, related diagrams, expected complexity, or prior model answers.
 
+**Historical input exception.** All 90 archived PNGs contain compressed PlantUML source in image metadata. The runner supplied the PNG and the prompt. It did not separately send the source, schema or reference answer. We cannot determine whether provider preprocessing exposed the metadata to the models. A pixel-only comparison would require new trials using images stripped of source metadata.
+
 ## 4. Outputs
 
 The expected response is one JSON object conforming to `schemas/task1/<diagram-type>.schema.json`. The object includes common identification/description fields plus type-specific elements and relationships. Required fields MUST be present even when their value is an empty array.
@@ -32,9 +34,9 @@ The expected response is one JSON object conforming to `schemas/task1/<diagram-t
 
 The prompt set contains one prompt for each type:
 
-- `usecase_prompt.txt`
-- `class_prompt.txt`
-- `sequence_prompt.txt`
+- `prompts/task1/usecase.md`
+- `prompts/task1/class.md`
+- `prompts/task1/sequence.md`
 
 Every provider MUST receive identical semantic instructions and field definitions. Provider adapters MAY change message-envelope syntax only.
 
@@ -46,9 +48,9 @@ Version 1.0 reference controls:
 |---|---|
 | Providers | OpenAI, Anthropic Claude, Google Gemini |
 | Runs per case | 1 |
-| Temperature | 0.2 |
-| Top-p | 1.0 |
-| Maximum output tokens | 4096 |
+| Temperature | 0.2 for GPT-4.1 and Gemini, provider default for Claude |
+| Top-p | 1.0 for GPT-4.1 and Gemini, provider default for Claude |
+| Maximum output tokens | 4,096 for GPT-4.1 and 8,192 for Claude and Gemini |
 | Prompt | Same type-specific prompt across providers |
 | Image | Same released PNG bytes |
 | Parser/evaluator | Same version across providers |
@@ -86,9 +88,12 @@ Parsing proceeds conservatively:
 1. attempt direct JSON parsing;
 2. if necessary, remove a single Markdown code fence;
 3. if necessary, identify one unambiguous top-level JSON object;
-4. reject output with no recoverable object or multiple ambiguous objects.
+4. check for recoverable missing closing delimiters,
+5. reject output with no recoverable object or multiple ambiguous objects.
 
 The parser MUST preserve the raw response and record whether recovery was applied. It MUST NOT add missing semantic content.
+
+In the archived replay, recovery removed Markdown fences from 33 responses and completed closing delimiters for 13 others. We report direct and recovered validity separately.
 
 ## 11. Schema validation
 

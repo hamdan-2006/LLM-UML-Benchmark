@@ -14,6 +14,8 @@ Outputs:
     results/means_by_complexity.csv
     results/friedman_tests.csv
     results/pairwise_wilcoxon_holm.csv
+    results/table3_current_tests.csv
+    results/pooled_block_pairs.csv
     results/table4_principal_tests.csv
     results/leaderboard.csv
     plots/figure5_overall_composite_uuaf_scores.(png|pdf)
@@ -252,6 +254,7 @@ def paired_tests(
         "friedman_chi_square": chi_square,
         "friedman_df": k - 1,
         "friedman_p": friedman_p,
+        "p_method": "nominal chi-square, rows treated as independent",
         "kendalls_w": kendalls_w,
         "significant_0_05": friedman_p < 0.05,
     }
@@ -281,6 +284,7 @@ def paired_tests(
                 "mean_difference_a_minus_b": float(np.mean(differences)),
                 "wilcoxon_statistic": statistic,
                 "p_raw": p_value,
+                "p_reference": "nominal, rows treated as independent",
                 "rank_biserial_effect": rank_biserial(x, y),
             }
         )
@@ -311,8 +315,53 @@ def save_plot(path: Path) -> None:
     plt.close()
 
 
+
+def linked_tables(cases, metadata, friedman):
+    """Table 3 and the pooled contrasts, using the full replay's exact tests."""
+    # Both entry points require the checkout, including the benchmark index.
+    if not __package__:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from replication.cluster_tests import adjust_holm, omnibus, paired
+
+    frame = cases.copy()
+    meta = metadata.set_index("diagram_id", verify_integrity=True)
+    for key in ["common_case_id", "domain"]:
+        frame[key] = frame.diagram_id.map(meta[key])
+    frame = frame.rename(columns={"common_case_id": "scenario"})
+    rows, contrasts = [], []
+    for metric in [*SCENARIO_METRICS[:3], "behavioral_understanding", SCENARIO_METRICS[3]]:
+        behavior = metric == "behavioral_understanding"
+        group = frame[frame.diagram_type == "Sequence"] if behavior else frame
+        scores = group.pivot(index=["domain", "scenario", "diagram_id"],
+                             columns="model", values=metric).round(12)
+        if scores.shape != (30 if behavior else 90, 3) or not np.isfinite(scores).all().all():
+            raise ValueError(f"Missing scores for {metric}")
+        for block in (["scenario"] if behavior else ["scenario", "domain"]):
+            check = omnibus(scores, block)
+            if block == "scenario":
+                rows.append(dict(comparison=metric, n=len(scores), Q=check["chi2"],
+                                 W=check["Kendall_W"], p=check["p_exact"],
+                                 p_method="exact joint label permutations by scenario"))
+            if behavior:
+                continue
+            family = []
+            for a, b in combinations(scores.columns, 2):
+                result = paired((scores[a] - scores[b]).round(12), block)
+                family.append(dict(metric=metric, block=block, a=a, b=b, **result))
+            adjust_holm(family)
+            contrasts.extend(family)
+    for row in friedman.dropna(subset=["p_across_views"]).itertuples(index=False):
+        rows.append(dict(comparison=row.subset, n=row.n_complete_pairs,
+                         Q=row.friedman_chi_square, W=row.kendalls_w,
+                         p=row.p_across_views, p_method="chi-square, Holm across views"))
+    if len(rows) != 8 or len(contrasts) != 24:
+        raise ValueError("Expected eight comparisons and 24 pooled contrasts")
+    return pd.DataFrame(rows), pd.DataFrame(contrasts)
+
+
 def build_table4(friedman: pd.DataFrame) -> pd.DataFrame:
-    """Create the principal omnibus-test table used in the manuscript."""
+    """Create the legacy nominal summary. Use the full replay for pooled inference."""
     desired = [
         ("All diagrams", "uml_understanding_score", "Overall score"),
         ("All diagrams", "structural_understanding", "Structural"),
@@ -337,6 +386,7 @@ def build_table4(friedman: pd.DataFrame) -> pd.DataFrame:
         rows.append(
             {
                 "comparison": label,
+                "p_method": "nominal chi-square, rows treated as independent",
                 "n_complete_pairs": int(row["n_complete_pairs"]),
                 "statistic": (
                     f"Friedman chi-square({int(row['friedman_df'])})="
@@ -563,6 +613,9 @@ def main() -> None:
     friedman.to_csv(results / "friedman_tests.csv", index=False)
     pairwise.to_csv(results / "pairwise_wilcoxon_holm.csv", index=False)
 
+    table3, blocked = linked_tables(cases, metadata, friedman)
+    table3.to_csv(results / "table3_current_tests.csv", index=False)
+    blocked.to_csv(results / "pooled_block_pairs.csv", index=False)
     table4 = build_table4(friedman)
     table4.to_csv(results / "table4_principal_tests.csv", index=False)
 
@@ -580,8 +633,8 @@ def main() -> None:
     print(f"Analysis complete: {args.output.resolve()}")
     print(f"Cases analyzed: {cases['diagram_id'].nunique()}")
     print(f"Model-case rows: {len(cases)}")
-    print("\nManuscript Table 4:")
-    print(table4.to_string(index=False))
+    print("\nTable 3 (current tests). Legacy nominal tests are in table4_principal_tests.csv.")
+    print(table3.to_string(index=False))
 
 
 if __name__ == "__main__":

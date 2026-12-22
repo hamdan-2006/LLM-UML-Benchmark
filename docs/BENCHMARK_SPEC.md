@@ -88,6 +88,8 @@ Each model receives:
 - the corresponding canonical output contract embedded in or referenced by the prompt; and
 - no gold-standard content, PlantUML source, filename-derived semantic hints, or answers from related cases.
 
+**Historical input exception.** All 90 archived PNGs contain compressed PlantUML source in image metadata. The runner supplied the PNG and the prompt. It did not separately send the source, schema or reference answer. We cannot determine whether provider preprocessing exposed the metadata to the models. A pixel-only comparison would require new trials using images stripped of source metadata.
+
 ### 6.2 Output
 
 The model MUST return one JSON object conforming to the diagram-specific schema. Markdown fences, commentary, and explanations outside the JSON object are prohibited by the prompt. The parser MAY recover a single unambiguous JSON object from benign wrappers, but recovery is recorded and does not erase raw-output evidence.

@@ -24,7 +24,7 @@ from model_stats import signed_rank
 
 RULES = ("composite", "archived", "relaxed_score", "undirected", "one_to_one",
          "plain_guards", "score_60", "score_80", "score_90", "score_100",
-         "candidate_keys")
+         "candidate_keys", "without_function", "unique_messages")
 
 
 def holm(p):
@@ -185,6 +185,9 @@ def run(root):
         assert abs(req_score(p, g)["f1"] - old_f) < 1e-12
         row.update(requirement_diagnostic(p, g, did, m, edges))
         row["functional"] = old_f
+        # Re-average the applicable dimensions separately for each diagram.
+        row["without_function"] = (k * main - old_f) / (k - 1)
+        row["unique_messages"] = main
         row["one_to_one"] = main + (row["one_to_one_f1"] - old_f)/k
         assert row["one_to_one_f1"] <= old_f + 1e-12
         candidates = norm_requirements({"functional_requirements": proposed[did]})
@@ -219,6 +222,14 @@ def run(root):
             new_s = dims_cl(relaxed)["structural_understanding"]
             row["relaxed_score"] = main + (new_s-observed.corrected_structural_understanding)/k
         elif view == "Sequence":
+            # On these responses the order term repeats the message score exactly.
+            # Redistribute the 60% extraction weight from 6 slots to 4.
+            sq = evaluate_sequence(normalize_sequence(predicted), normalize_sequence(key))
+            terms = {key: val["f1"] for key, val in sq["dimensions"].items()}
+            msg = terms["messages"]
+            assert terms["message_order"] == msg
+            others = sum(terms[t] for t in ("participants", "message_type", "combined_fragments"))
+            row["unique_messages"] = main + .05 * (others - 3 * msg)
             a = without_brackets(normalize_sequence(predicted))
             b = without_brackets(normalize_sequence(key))
             new_b = dims_sq(evaluate_sequence(a, b))["behavioral_understanding"]

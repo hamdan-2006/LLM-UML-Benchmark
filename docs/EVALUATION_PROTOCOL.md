@@ -25,7 +25,7 @@ Evaluation requires a frozen benchmark version, canonical schemas/prompts, gold-
 
 ## 3. Referential validation
 
-Before semantic scoring, the evaluator checks that relationship endpoints reference declared entities, message orders are valid, and type-specific fields appear only where permitted. Violations remain schema/semantic errors; they are not silently repaired.
+The historical UUAF replay checks the schema after parsing and compares normalized tuples with the reference. The full replay then checks Use Case endpoints against the declarations in each response. This separate diagnostic found eight incorrect fields in four schema-valid responses. It changes no score. Future trials can require referential integrity as a separate condition.
 
 ## 4. Matching policy
 
@@ -60,3 +60,7 @@ Predictions should be reusable under a later evaluator only if the report labels
 ## 10. Verification tests
 
 The evaluator test suite SHOULD cover empty-set conventions, duplicate handling, directionality, multiplicity endpoint preservation, message order, schema failures, JSON recovery, aliases, requirement assignment, missing dimensions, and aggregation.
+
+## Post hoc checks
+
+Use the [full replay](../replication/README.md) for clustered pooled tests, the guard punctuation check, reviewer comparisons by complexity and link checks within Use Case responses. The historical labels and responses remain fixed. The two proposed Class multiplicities allow shared catalog access in CL001 and optional scheduling in CL030. Acceptance still requires an explicit constraint. Revised diagrams and prompts require separate trials.

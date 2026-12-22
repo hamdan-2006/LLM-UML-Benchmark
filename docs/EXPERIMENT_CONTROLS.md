@@ -10,11 +10,11 @@
 
 | Control | Version 1.0 setting |
 |---|---|
-| Models | OpenAI `gpt-4.1`; Anthropic `claude-sonnet-5`; Google `gemini-2.5-pro` |
+| Models | OpenAI `gpt-4.1`; Anthropic `claude-sonnet-5`; Google `gemini-3.1-pro-preview` |
 | Runs per diagram | 1 |
-| Temperature | 0.2 |
-| Top-p | 1.0 |
-| Max output tokens | 4096 |
+| Temperature | 0.2 for GPT-4.1 and Gemini, provider default for Claude |
+| Top-p | 1.0 for GPT-4.1 and Gemini, provider default for Claude |
+| Max output tokens | 4,096 for GPT-4.1 and 8,192 for Claude and Gemini |
 | Context | One independent request per case |
 | Input | Identical released PNG |
 | Prompt | Identical diagram-type prompt across providers |
@@ -22,7 +22,7 @@
 
 Exact provider model IDs returned/configured at execution time MUST be recorded because aliases may change. If a listed model is unavailable, the replacement creates a new experimental condition and must be named explicitly.
 
-## Controlled variables
+## Settings held fixed within providers
 
 - diagram content and rendering;
 - prompt wording and schema;
@@ -35,6 +35,8 @@ Exact provider model IDs returned/configured at execution time MUST be recorded 
 - requirement matcher configuration.
 
 ## Uncontrolled/provider-specific factors
+
+All 90 archived PNGs contain compressed PlantUML source in image metadata. The runner supplied the PNG and the prompt. It did not separately send the source, schema or reference answer. We cannot determine whether provider preprocessing exposed the metadata to the models. A pixel-only comparison would require new trials using images stripped of source metadata.
 
 Provider infrastructure, hidden system behavior, model revisions behind aliases, image preprocessing, safety systems, and nondeterminism may differ. These limitations should be acknowledged rather than treated as controlled.
 

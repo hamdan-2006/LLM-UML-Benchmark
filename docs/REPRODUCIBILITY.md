@@ -6,6 +6,8 @@
 > **Supported diagram types:** Use Case, Class, and Sequence
 
 
+For offline reproduction, follow the [full replay guide](../replication/README.md). No credentials or provider calls are needed. The live workflow below requires separately supplied cases and an index. Model requests may incur charges.
+
 ## 1. Environment
 
 Recommended minimums:
@@ -24,7 +26,7 @@ Recommended minimums:
 - **Evaluation:** parser, normalizer, evaluator, matcher versions.
 - **Reporting:** scripts/configuration used to produce tables.
 
-## 3. Required run manifest
+## 3. Illustrative run documentation
 
 ```json
 {
@@ -39,7 +41,7 @@ Recommended minimums:
   "max_output_tokens": 4096,
   "prompt_version": "1.0",
   "schema_version": "1.0",
-  "evaluator_version": "2.x",
+  "evaluation_version": "1.0.0",
   "started_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
   "environment": {"python": "3.11.x", "sdk": "..."}
 }
@@ -55,11 +57,11 @@ python -m pip install --upgrade pip
 pip install -r requirements-dev.txt
 pip install -e .
 python -m scripts.check_api_environment
-python -m scripts.validate_benchmark_preflight
+python -m scripts.validate_benchmark
 pytest -q
 python -m scripts.run_task1 --provider openai --scope full
-python -m scripts.evaluate_task1_semantic experiments/openai/<run-folder>
-python -m scripts.evaluate_task1_uuaf experiments/openai/<run-folder>
+python -m scripts.evaluate_task1_semantic "experiments/openai/REPLACE_WITH_RUN_ID"
+python -m scripts.evaluate_task1_uuaf "experiments/openai/REPLACE_WITH_RUN_ID"
 ```
 
 Repeat the run/evaluation commands for Claude and Gemini.

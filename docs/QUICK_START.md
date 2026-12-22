@@ -6,6 +6,8 @@
 > **Supported diagram types:** Use Case, Class, and Sequence
 
 
+For offline reproduction, follow the [full replay guide](../replication/README.md). No credentials or provider calls are needed. The live workflow below requires separately supplied cases and an index. Model requests may incur charges.
+
 ## 1. Install
 
 ```bash
@@ -32,10 +34,10 @@ GOOGLE_API_KEY=...
 
 ## 3. Place/verify data
 
-Confirm that each case contains `diagram.png`, `diagram.puml`, `metadata.json`, and `gold.json`, and that `benchmark/index.json` references the cases.
+Use the [case layout](../benchmark/README.md) with diagram.png, diagram.puml, metadata.json, gold.json and task1_gold.json. The index belongs at benchmark/index/index.csv.
 
 ```bash
-python -m scripts.validate_benchmark_preflight
+python -m scripts.validate_benchmark
 ```
 
 ## 4. Run tests
@@ -55,8 +57,8 @@ python -m scripts.run_task1 --provider gemini --scope pilot
 ## 6. Evaluate
 
 ```bash
-python -m scripts.evaluate_task1_semantic experiments/openai/<run-folder>
-python -m scripts.evaluate_task1_uuaf experiments/openai/<run-folder>
+python -m scripts.evaluate_task1_semantic "experiments/openai/REPLACE_WITH_RUN_ID"
+python -m scripts.evaluate_task1_uuaf "experiments/openai/REPLACE_WITH_RUN_ID"
 ```
 
 Use the corresponding provider folder for other runs.

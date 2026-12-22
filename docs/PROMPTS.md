@@ -10,39 +10,19 @@
 
 Prompts are controlled benchmark instruments. The same diagram-type prompt MUST be used across OpenAI, Claude, and Gemini. Provider-specific prompt optimization is outside the controlled comparison and must be reported as a separate experimental condition.
 
-## 2. Prompt requirements
+## 2. Historical trial prompts
 
-Each Task 1 prompt MUST:
+The files [usecase.md](../prompts/task1/usecase.md), [class.md](../prompts/task1/class.md) and [sequence.md](../prompts/task1/sequence.md) contain the actual instructions and JSON examples. Each prompt requests visible information, identifies required fields and asks for JSON without commentary or Markdown fences. The schema files are for validation after parsing. Each prompt lists functional_requirements without explicitly requesting inference. The schemas allow empty lists.
 
-- identify the UML diagram type;
-- instruct the model to use only visible evidence;
-- define every required output field;
-- define relationship direction and enums;
-- prohibit Markdown, commentary, and unsupported assumptions;
-- require empty arrays for absent elements;
-- require exactly one JSON object;
-- include or bind to the canonical schema; and
-- state that names should preserve visible labels.
+## 3. Shared instructions
 
-## 3. Shared instruction core
+All providers receive the same prompt for a given diagram type. For historical replays use the saved prompt snapshots. Changing the wording defines a new trial.
 
-```text
-Analyze the supplied UML diagram image. Use only information visible in the diagram. Return exactly one valid JSON object that conforms to the specified schema. Do not include Markdown fences, explanations, notes, or text outside the JSON object. Do not invent elements, relationships, multiplicities, messages, guards, or requirements. Use empty arrays when an allowed element type is not present.
-```
+## 4. Diagram-specific instructions
 
-## 4. Diagram-specific sections
-
-### Use Case
-
-The prompt defines actors, use cases, actor–use-case associations, `include`, `extend`, and generalization. It explicitly fixes endpoint direction.
-
-### Class
-
-The prompt defines classes/interfaces, attributes, operations, visibility, types, parameters, multiplicities, and relationship kinds. It warns against inferring hidden members.
-
-### Sequence
-
-The prompt defines participants, top-to-bottom message order, sender/receiver direction, message type, guards, and combined fragments. It warns against reordering interactions.
+- Use Case requests visible labels and lists the fields for associations, inclusion, extension and generalization.
+- Class requests visible declarations and multiplicities. It does not explicitly list visibility symbols, although the primary scorer retains them.
+- Sequence requests participant and message order and gives a fragment example. It does not prescribe bracket handling for guard labels.
 
 ## 5. Provider adapters
 

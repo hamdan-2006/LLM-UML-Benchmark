@@ -8,8 +8,8 @@ completed and evaluated.
 
 The analysis pipeline reads the evaluated benchmark outputs, computes
 descriptive statistics and inferential tests, generates publication-quality
-figures, produces the benchmark leaderboard, and exports manuscript-ready
-tables. For corrected assessments supply the output of scripts.replay_task1.
+figures, produces the benchmark leaderboard, and exports both current and legacy
+tables. The full offline runner also checks changes to scoring conventions. For corrected assessments supply the output of scripts.replay_task1.
 
 The replay reads inputs/records.json, inputs/reported.csv, inputs/sequence_additions.json, per-view prompt and schema snapshots and the inputs/diagrams tree. It checks both score versions against results/key_comparison.csv. We preserve the original keys. A separate file supplies missing final returns for the affected sequence diagrams. The tracked metadata describes corrected keys. For new runs supply the corrected keys directly.
 
@@ -226,7 +226,7 @@ where
 
 ## Replication diagnostics
 
-Use the separate [offline replay](../replication/README.md) to check all 11 scoring conditions and the two diagram rating records. Preserve historical outputs. The corrected reference restores one final reply in each of SQ011–SQ020. It leaves the original alternative branches in place. The guard-order revisions and explicit prompts are proposals for a future run.
+Use the separate [offline replay](../replication/README.md) to check all 13 scoring conditions and the two diagram rating records. Preserve historical outputs. The corrected reference restores one final reply in each of SQ011–SQ020. It leaves the original alternative branches in place. The guard-order revisions and explicit prompts are proposals for a future run.
 
 ## Pairwise Comparisons
 
@@ -287,6 +287,8 @@ results/
 ├── scenario_means.csv
 ├── friedman_tests.csv
 ├── pairwise_wilcoxon_holm.csv
+├── table3_current_tests.csv
+├── pooled_block_pairs.csv
 ├── table4_principal_tests.csv
 └── leaderboard.csv
 ```
@@ -353,3 +355,10 @@ Version 1.0 implements the complete analysis pipeline for
 Future benchmark releases will extend the analysis framework to additional
 benchmark tasks while maintaining the same reproducible statistical
 methodology.
+## Interpreting the replay
+
+In scripts/analyze_experiments.py, table3_current_tests.csv shows the current omnibus tests and pooled_block_pairs.csv reports the exact paired comparisons. The legacy table4_principal_tests.csv uses a chi-square reference for the omnibus statistic. It treats pooled diagrams as independent. In the full runner use cluster_omnibus.csv and cluster_paired.csv for pooled inference. We permute model labels jointly across the three diagrams of each scenario, then check robustness using nine diagrams per domain. For pairs we flip all signed diagram ranks in a block together. We adjust the three pairs per outcome and blocking unit by Holm's method. These conditional tests assume label exchangeability under the null within independently permuted blocks. Ranking scenario averages is a separate analysis.
+
+The pooled composite yields Q = 4.738 and W = .026. Its nominal p = .094 becomes .00664 by scenario and .00136 by domain with the same ranks. For behavior the exact probability changes from .00347 to .11111 when we strip outer guard brackets. See sequence_diagnostics.csv for the endpoint and visible punctuation checks and usecase_role_errors.csv for links that pass the schema despite naming an actor in a use case field. The proposed source files for CL001 and CL030 are in the separate bundle under errata/sequence_alignment/. No outputs use those images.
+
+The without_function condition re-averages the remaining dimensions per diagram. The unique_messages check distributes 60% of the Sequence score equally across participant, message, typed-message and fragment F1 and leaves the other two dimensions at 20% each. On these responses the original order term repeats the message score. The separate review_levels.csv reports agreement within each assigned level and the fraction of pooled covariance due to differences in level means. Interpret the two rating records descriptively.

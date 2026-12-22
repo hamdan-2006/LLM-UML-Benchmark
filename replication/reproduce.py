@@ -30,7 +30,7 @@ def compare_csv(reference, result):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=code,
-                        help="Folder containing the extracted v1.2.0 archive (default: here).")
+                        help="Folder containing the extracted v1.3.0 archive (default: here).")
     parser.add_argument("--out", type=Path, help="New directory outside the package and code.")
     args = parser.parse_args()
     root = args.bundle.resolve()
@@ -43,7 +43,8 @@ def run():
         shutil.copytree(root/folder, dest/folder, ignore=shutil.ignore_patterns("__pycache__", "*.py", "*.pyc"))
     shutil.copytree(code/"source", dest/"source", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     scripts = ["check_sources.py", "errata/verify_errata.py", "analyze.py",
-               "sensitivity.py", "check_statistics.py", "figures.py"]
+               "sensitivity.py", "check_statistics.py", "cluster_tests.py",
+               "review_levels.py", "seq_quality.py", "figures.py"]
     for script in scripts + ["review_stats.py", "model_stats.py"]:
         shutil.copy2(code/script, dest/script)
     for script in scripts:

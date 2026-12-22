@@ -34,7 +34,7 @@ A relationship key includes type, normalized endpoints, and applicable qualifier
 
 ## 4. Message metrics
 
-Sequence messages are compared using order, sender, receiver, normalized label, and type. Separate diagnostic variants MAY report endpoint-only and full-message F1, but the primary metric must be declared in advance.
+The base message key contains sender, receiver and normalized label. The type and order terms each add one field to the base key. A sender or receiver discrepancy can affect all three terms.
 
 ## 5. Functional-requirement metrics
 
@@ -75,3 +75,7 @@ Behavioral Understanding is not applicable to Use Case and Class diagrams. It MU
 ## 10. Confidence and statistical testing
 
 For one response per diagram, paired model comparisons may use nonparametric repeated-measures methods because each model is evaluated on the same cases. Reports should identify the unit, correction for multiple comparisons, effect sizes where possible, and limitations of one-run sampling.
+
+## Checks on overlapping measures
+
+The Sequence scorer compares sender, receiver and label for message identity. The typed and ordered terms add type and position respectively. Two dimensions directly include message F1. In the archived outputs ordered-message F1 equals message F1 on all 90 Sequence responses. These three slots carry 30% together. The alternative weights and the separate check omitting requirement F1 appear in the [replication guide](../replication/README.md). The main scores retain the original weights. The Use Case schema validates field types. A separate link audit compares each endpoint with the actor and use case lists in the same response.

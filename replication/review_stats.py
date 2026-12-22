@@ -7,7 +7,7 @@ second record began with a human-reviewed AI-assisted worksheet.
 """
 from argparse import ArgumentParser
 from collections import Counter
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +42,25 @@ def exact_pratt(differences):
         assert w == observed / 2
     tail = sum(n for t, n in enumerate(ways) if min(t, total - t) <= observed)
     return dict(W=observed / 2, p=tail / (2 ** len(ranks)), n_nonzero=len(ranks))
+
+
+def domain_pratt(differences, domains):
+    """Keep scenario Pratt ranks, but reverse all signs in a domain together.
+
+    Under the null, each independent domain's vector of paired differences
+    is jointly sign symmetric. Enumerate all 2**10 assignments, including
+    equal outcomes when signed ranks cancel inside a domain.
+    """
+    d = np.asarray(differences)
+    blocks = np.asarray(domains)
+    assert d.ndim == 1 and d.shape == blocks.shape and np.isfinite(d).all()
+    signed = np.sign(d) * (2 * stats.rankdata(abs(d))).astype(int)
+    totals = np.array([signed[blocks == b].sum() for b in np.unique(blocks)])
+    assert totals.sum() == signed.sum() and 1 <= len(totals) <= 10
+    signs = np.array(list(product((-1, 1), repeat=len(totals))))
+    extreme = int(np.count_nonzero(abs(signs @ totals) >= abs(signed.sum())))
+    return dict(n_domains=len(totals), domain_extreme=extreme,
+                domain_assignments=len(signs), domain_p=extreme / len(signs))
 
 
 def holm(p):
@@ -139,16 +158,23 @@ def run(root):
     group_means.insert(0, "group", groups[:, 0])
     save(group_means.sort_values("group"), "review_groups")
 
+    # Order domain labels exactly as the first axis of x, regardless of file order.
+    domains = meta.set_index("scenario_id").loc[idx.levels[0], "benchmark_domain"].to_numpy()
+    assert np.array_equal(idx.get_level_values(0)[::6], idx.levels[0])
+    assert len(set(domains)) == 10 and set(Counter(domains).values()) == {3}
     # Diagram-level descriptive agreement and scenario-level paired contrasts.
     rows = []
     for i, name in enumerate(ITEMS):
         values = x[:, :, :, i].reshape(90, 2)
         a, b = values.T
-        test = exact_pratt(item_sums[:, 1, i] - item_sums[:, 0, i])
+        differences = item_sums[:, 1, i] - item_sums[:, 0, i]
+        test = exact_pratt(differences)
+        test.update(domain_pratt(differences, domains))
         rows.append(dict(criterion=name, kappa=kappa(a, b, range(1, 6)),
                          ICC=icc(values)[0], n_diagrams=90, n_scenarios=30, **test))
     items = pd.DataFrame(rows)
     items["adjusted"] = holm(items.p)
+    items["domain_adjusted"] = holm(items.domain_p)
     save(items, "agreement_items")
 
     correlations = []

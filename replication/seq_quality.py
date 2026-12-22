@@ -131,7 +131,13 @@ def sequence(did, model, pred, gold, row, guards, sensitivity):
         retained = a == [("alt", *visible)]
         assert retained or a == b, (did, model)
     assert (frag_f1 < 1) == (retained is True), (did, model)
+    # Type alone at matched label and position. The official typed F1
+    # additionally requires matching endpoints and includes every type.
+    async_types = [a["type"] for a, q in zip(p, g, strict=True) if q["type"] == "asynchronous"]
     return dict(id=did, model=model, messages=len(g), exact_number_and_label=matches,
+                async_reference=len(async_types), async_type_correct=async_types.count("asynchronous"),
+                async_predicted=sum(msg["type"] == "asynchronous" for msg in p),
+                empty_fragment_pair=int(not a and not b),
                 wrong_sender=len(senders), wrong_receiver=len(receivers),
                 wrong_endpoint_messages=len(endpoints),
                 affected_message_numbers=" ".join(map(str, sorted(endpoints))),
@@ -207,13 +213,28 @@ def main():
                 invalid = list(role_errors(pred, did, model))
                 errors.extend(invalid)
                 counts = {k: len(pred[k]) for k in FIELDS}
+                absent = [field for field in FIELDS if not pred[field] and not gold[field]]
+                for field in absent:
+                    same(row["f1_" + field], 1.0)
                 uc.append(dict(id=did, model=model, schema_pass=valid,
+                               both_empty_count=len(absent), both_empty_fields=" ".join(absent),
                                representation=float(row["representation"]), **counts,
                                endpoint_fields=2 * sum(counts.values()),
                                wrong_roles=len(invalid), roles_pass=not invalid))
 
     assert len(seq) == len(uc) == 90 and len(cases) == 270 and passed == 266
     assert sum(r["exact_number_and_label"] for r in seq) == 870
+    for m, expected in {"gemini": 24, "openai": 0, "claude": 0}.items():
+        sq_rows = [r for r in seq if r["model"] == m]
+        uc_rows = [r for r in uc if r["model"] == m]
+        assert sum(r["async_reference"] for r in sq_rows) == 26
+        assert sum(r["async_type_correct"] for r in sq_rows) == expected
+        if m == "gemini":
+            assert sum(r["async_predicted"] for r in sq_rows) == 26
+        assert sum(r["empty_fragment_pair"] for r in sq_rows) == 10
+        assert sum(r["both_empty_count"] for r in uc_rows) == 51
+        low = [r for r in uc_rows if cases[r["id"], m]["complexity"] == "Low"]
+        assert len(low) == 10 and all(r["both_empty_count"] == 3 for r in low)
     assert sum(r["wrong_endpoint_messages"] for r in seq) == 15
     assert sum(r["wrong_endpoint_messages"] > 0 for r in seq) == 6
     assert {(r["id"], r["model"]) for r in seq if r["both_visible_brackets_retained"]} == {

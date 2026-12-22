@@ -105,3 +105,28 @@ for (version,key),block in table("test_comparison").groupby(["version","block"])
     equal(block.iloc[0].p_omnibus,p)
     compare_pairs(z,block)
 print("Verified 15 Friedman tests, 45 paired tests, Holm adjustments and both versions of the pooled and scenario comparisons.")
+
+
+# Independently reconstruct Table C2 from diagram scores. For strict_format,
+# re-average the content dimensions with a zero format term on failed parses.
+variants = table("sensitivity_cases").set_index(["id", "model"]).sort_index()
+original = data.set_index(["id", "model"]).sort_index()
+parsed = table("cases").set_index(["id", "model"]).sort_index()
+assert variants.index.equals(original.index) and variants.index.equals(parsed.index)
+direct = parsed.direct
+assert (direct == variants.parse_method.eq("direct")).all() and direct.sum() == 224
+content = original[["structural", "relationship", "behavioral", "functional"]]
+strict = (content.sum(axis=1) + original.corrected_representation_quality.where(direct, 0))
+strict = strict / (content.count(axis=1) + 1)
+assert np.allclose(strict, variants.strict_format, atol=1e-12, rtol=0)
+alternatives = table("sensitivity_tests")
+contrasts = table("sensitivity_pairs")
+assert len(alternatives) == alternatives.rule.nunique() == 14 and len(contrasts) == 42
+for t in alternatives.itertuples():
+    x = variants.reset_index().groupby(["scenario", "model"])[t.rule].mean().unstack().round(12)
+    assert x.shape == (30, 3) and x.notna().all().all()
+    assert (abs(variants[t.rule] - original.composite) > 1e-12).sum() == t.changed
+    for expected, value in zip((t.chi2, t.p, t.W), friedman(x.to_numpy()), strict=True):
+        equal(expected, value)
+    compare_pairs(x, contrasts[contrasts.rule == t.rule])
+print("Checked 14 scenario scoring conditions, 42 contrasts and all strict-format composites.")

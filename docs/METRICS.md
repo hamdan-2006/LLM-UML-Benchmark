@@ -79,3 +79,7 @@ For one response per diagram, paired model comparisons may use nonparametric rep
 ## Checks on overlapping measures
 
 The Sequence scorer compares sender, receiver and label for message identity. The typed and ordered terms add type and position respectively. Two dimensions directly include message F1. In the archived outputs ordered-message F1 equals message F1 on all 90 Sequence responses. These three slots carry 30% together. The alternative weights and the separate check omitting requirement F1 appear in the [replication guide](../replication/README.md). The main scores retain the original weights. The Use Case schema validates field types. A separate link audit compares each endpoint with the actor and use case lists in the same response.
+
+## Matching empty lists and distinguishing message types
+
+Two empty lists earn F1 = 1. Each low Use Case has three matching empty relationship categories and exact associations for every model. These scores alone provide no evidence that the model could detect a relationship of each absent kind. A Sequence message can have the right label, order and endpoints but the wrong type. We score type in relationships. We score format after recovery and use a separate strict_format sensitivity check for direct parsing. See the [replay guide](../replication/README.md).

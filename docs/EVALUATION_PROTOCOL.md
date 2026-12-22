@@ -64,3 +64,5 @@ The evaluator test suite SHOULD cover empty-set conventions, duplicate handling,
 ## Post hoc checks
 
 Use the [full replay](../replication/README.md) for clustered pooled tests, the guard punctuation check, reviewer comparisons by complexity and link checks within Use Case responses. The historical labels and responses remain fixed. The two proposed Class multiplicities allow shared catalog access in CL001 and optional scheduling in CL030. Acceptance still requires an explicit constraint. Revised diagrams and prompts require separate trials.
+
+The 1.4.0 replay retains direct parse outcomes separately from schema validation. It tests withholding only the format dimension for repaired objects, preserving recovered content. These post hoc checks include scenario and domain sign assignments for the 12 paired rating criteria. No archived response or baseline score changes.

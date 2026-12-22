@@ -30,7 +30,7 @@ def compare_csv(reference, result):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=code,
-                        help="Folder containing the extracted v1.3.0 archive (default: here).")
+                        help="Folder containing the extracted v1.4.0 archive (default: here).")
     parser.add_argument("--out", type=Path, help="New directory outside the package and code.")
     args = parser.parse_args()
     root = args.bundle.resolve()

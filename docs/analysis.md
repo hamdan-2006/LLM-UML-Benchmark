@@ -226,7 +226,7 @@ where
 
 ## Replication diagnostics
 
-Use the separate [offline replay](../replication/README.md) to check all 13 scoring conditions and the two diagram rating records. Preserve historical outputs. The corrected reference restores one final reply in each of SQ011–SQ020. It leaves the original alternative branches in place. The guard-order revisions and explicit prompts are proposals for a future run.
+Use the separate [offline replay](../replication/README.md) to check all 14 scoring conditions and the two diagram rating records. Preserve historical outputs. The corrected reference restores one final reply in each of SQ011–SQ020. It leaves the original alternative branches in place. The guard-order revisions and explicit prompts are proposals for a future run.
 
 ## Pairwise Comparisons
 
@@ -362,3 +362,7 @@ In scripts/analyze_experiments.py, table3_current_tests.csv shows the current om
 The pooled composite yields Q = 4.738 and W = .026. Its nominal p = .094 becomes .00664 by scenario and .00136 by domain with the same ranks. For behavior the exact probability changes from .00347 to .11111 when we strip outer guard brackets. See sequence_diagnostics.csv for the endpoint and visible punctuation checks and usecase_role_errors.csv for links that pass the schema despite naming an actor in a use case field. The proposed source files for CL001 and CL030 are in the separate bundle under errata/sequence_alignment/. No outputs use those images.
 
 The without_function condition re-averages the remaining dimensions per diagram. The unique_messages check distributes 60% of the Sequence score equally across participant, message, typed-message and fragment F1 and leaves the other two dimensions at 20% each. On these responses the original order term repeats the message score. The separate review_levels.csv reports agreement within each assigned level and the fraction of pooled covariance due to differences in level means. Interpret the two rating records descriptively.
+
+## Sensitivity to parser recovery and recurring domains
+
+Table C2 compares 14 conditions, including the baseline. For strict_format, the replay withholds format credit when direct parsing fails, keeping content scores and weights fixed. The Gemini versus GPT-4.1 mean difference declines from .038 to .003 (adjusted p = .600 under the stricter rule). The exact pooled test in Table C3 is exploratory. For Table E4, compare adjusted and domain_adjusted in agreement_items.csv. Each controls 12 criterion comparisons under one choice of grouping. The [replay guide](../replication/README.md) gives the exact rules and file names.

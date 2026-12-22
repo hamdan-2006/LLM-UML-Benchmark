@@ -24,7 +24,14 @@ from model_stats import signed_rank
 
 RULES = ("composite", "archived", "relaxed_score", "undirected", "one_to_one",
          "plain_guards", "score_60", "score_80", "score_90", "score_100",
-         "candidate_keys", "without_function", "unique_messages")
+         "candidate_keys", "without_function", "unique_messages", "strict_format")
+
+
+def strict_format(composite, representation, direct, dimensions):
+    """Withhold format credit for repaired output. Keep the content and divisor."""
+    if dimensions not in (4, 5) or not 0 <= representation <= 1:
+        raise ValueError("Invalid dimension count or representation score")
+    return composite if direct else composite - representation / dimensions
 
 
 def holm(p):
@@ -152,6 +159,7 @@ def run(root):
     from source.uuaf import (dims_cl, dims_sq, evaluate_class, evaluate_sequence,
                             normalize_class, normalize_sequence)
     from source.normalize import norm_requirements
+    from source.json_response import parse_json_response
     from source.metrics import req_score
 
     def load(path):
@@ -187,6 +195,13 @@ def run(root):
         row["functional"] = old_f
         # Re-average the applicable dimensions separately for each diagram.
         row["without_function"] = (k * main - old_f) / (k - 1)
+        raw = rec["responses"][m]["raw"]
+        parsed = parse_json_response(raw)
+        assert parsed.data == predicted and parsed.recovered_json_valid
+        row["parse_method"] = parsed.recovery_method
+        row["strict_format"] = strict_format(
+            main, observed.corrected_representation_quality, parsed.direct_json_valid, k
+        )
         row["unique_messages"] = main
         row["one_to_one"] = main + (row["one_to_one_f1"] - old_f)/k
         assert row["one_to_one_f1"] <= old_f + 1e-12
@@ -242,6 +257,10 @@ def run(root):
     assert (cases.predictions_matching_multiple > 0).sum() == 40
     ex = cases[cases.id == "UC005"]
     assert len(ex) == 3 and ex.functional.eq(1).all() and ex.one_to_one_f1.eq(.8).all()
+    assert cases.parse_method.value_counts().to_dict() == {
+        "direct": 224, "markdown_fence_removed": 33, "missing_delimiters_completed": 13
+    }
+    assert cases.strict_format.lt(cases.composite).equals(cases.parse_method.ne("direct"))
     outputs = summarize(cases)
     outputs.update(sensitivity_cases=cases, requirement_matches=edges, association_changes=reversals)
     summary = pd.DataFrame(outputs["sensitivity_pairs"])

@@ -34,7 +34,7 @@ The benchmark specification defines the data and scoring contract. Prompts and s
 - **Validation:** JSON Schema and referential checks.
 - **Normalization:** diagram-specific deterministic canonicalization.
 - **Comparison:** TP/FP/FN construction for atomic units.
-- **Requirements:** frozen semantic matching and unsupported-claim analysis.
+- **Requirements:** normalized character similarity and supported precision for Task 1 UUAF.
 - **Aggregation:** category, UUAF dimension, case, and model summaries.
 - **Reporting:** CSV/JSON tables and error exports.
 

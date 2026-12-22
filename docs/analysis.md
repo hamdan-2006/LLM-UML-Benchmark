@@ -9,8 +9,9 @@ completed and evaluated.
 The analysis pipeline reads the evaluated benchmark outputs, computes
 descriptive statistics and inferential tests, generates publication-quality
 figures, produces the benchmark leaderboard, and exports manuscript-ready
-tables. All statistical analyses reported in the accompanying paper are
-generated automatically from the experiment outputs.
+tables. For corrected assessments supply the output of scripts.replay_task1.
+
+The replay reads inputs/records.json, inputs/reported.csv, inputs/sequence_additions.json, per-view prompt and schema snapshots and the inputs/diagrams tree. It checks both score versions against results/key_comparison.csv. We preserve the original keys. A separate file supplies missing final returns for the affected sequence diagrams. The tracked metadata describes corrected keys. For new runs supply the corrected keys directly.
 
 The analysis script is located at:
 
@@ -87,7 +88,9 @@ For three models this produces
 90 diagrams × 3 models = 270 model-case observations
 ```
 
-The benchmark case is the paired experimental unit for all statistical tests.
+The three diagrams from one scenario share the same problem and complexity. The pooled comparison ranks models per diagram and is a secondary summary. The scenario analysis averages each model's three scores within a scenario before ranking using common_case_id from benchmark/metadata/task1_metadata.csv. It rejects incomplete sets and mismatched labels. Each diagram type also gives one observation per model in each scenario.
+
+We round score inputs and paired differences to 12 decimal places for ranking. We use tie-corrected Friedman tests and two-sided asymptotic Wilcoxon signed-rank tests, omit zero differences and apply no continuity correction. Holm adjustment covers the three pairs per outcome. A separate adjustment covers the three omnibus composite tests by diagram type. The representation test has few informative blocks, so treat its asymptotic result as a diagnostic.
 
 ---
 
@@ -150,7 +153,7 @@ the complete 90-case benchmark.
 Measures agreement between generated functional requirements and the
 expert-developed gold standard.
 
-Evaluation is performed using deterministic matching.
+We apply a character similarity threshold of 0.70 to normalized requirements. See [matching rules](METRICS.md).
 
 ---
 
@@ -168,8 +171,7 @@ Representation Quality consists of
 
 ## Overall UML Understanding Score
 
-The Overall Composite UUAF Score is computed as the arithmetic mean of the
-five UUAF dimensions.
+The Overall Composite UUAF Score is computed as the arithmetic mean of applicable dimensions. Class and use case diagrams have four. Sequence diagrams have five.
 
 ---
 
@@ -278,6 +280,7 @@ results/
 ├── descriptive_statistics_overall.csv
 ├── means_by_diagram_type.csv
 ├── means_by_complexity.csv
+├── scenario_means.csv
 ├── friedman_tests.csv
 ├── pairwise_wilcoxon_holm.csv
 ├── table4_principal_tests.csv

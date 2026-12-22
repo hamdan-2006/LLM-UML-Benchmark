@@ -1,4 +1,4 @@
-"""Reproduce the LLM-UML benchmark statistical analysis and all manuscript plots.
+"""Reproduce the LLM-UML benchmark statistical analysis and the original diagram plots.
 
 Usage:
     python -m scripts.analyze_experiments \
@@ -6,6 +6,7 @@ Usage:
         --output reproduced_analysis
 
 Outputs:
+    results/scenario_means.csv
     results/combined_case_results.csv
     results/model_level_results.csv
     results/descriptive_statistics_overall.csv
@@ -85,8 +86,8 @@ def holm_adjust(p_values: list[float]) -> list[float]:
 
 def rank_biserial(x: np.ndarray, y: np.ndarray) -> float:
     """Matched-pairs rank-biserial correlation, excluding zero differences."""
-    differences = np.asarray(x, dtype=float) - np.asarray(y, dtype=float)
-    differences = differences[~np.isclose(differences, 0.0)]
+    differences = np.round(np.asarray(x, dtype=float) - np.asarray(y, dtype=float), 12)
+    differences = differences[differences != 0.0]
     if len(differences) == 0:
         return 0.0
 
@@ -113,7 +114,7 @@ def load_results(experiments: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
         if not assessment_path.exists() or not model_path.exists():
             raise FileNotFoundError(f"Missing assessment output in {run}")
 
-        assessment = pd.read_csv(assessment_path)
+        assessment = pd.read_csv(assessment_path, float_precision="round_trip")
         model = json.loads(model_path.read_text(encoding="utf-8"))
         model_id = model["model_id"]
         model_name = MODEL_NAMES.get(model_id, model_id)
@@ -176,23 +177,51 @@ def load_results(experiments: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return cases, models
 
 
+SCENARIO_METRICS = [
+    "uml_understanding_score", "structural_understanding",
+    "relationship_understanding", "functional_understanding",
+]
+
+
+def scenario_means(cases: pd.DataFrame, metadata: pd.DataFrame) -> pd.DataFrame:
+    """Match through the case index and average complete three-view blocks."""
+    meta = metadata.set_index("diagram_id", verify_integrity=True)
+    if set(cases["diagram_id"]) != set(meta.index):
+        raise ValueError("Assessments do not cover the diagram index")
+    if cases.duplicated(["model", "diagram_id"]).any():
+        raise ValueError("Duplicate diagram and model")
+    data = cases.copy()
+    for label in ("diagram_type", "complexity", "domain", "common_case_id"):
+        expected = data["diagram_id"].map(meta[label])
+        if expected.isna().any() or (label in data and not data[label].eq(expected).all()):
+            raise ValueError(f"Unexpected or missing {label}")
+    data["common_case_id"] = data["diagram_id"].map(meta["common_case_id"])
+    if data["model"].isna().any() or data[SCENARIO_METRICS].isna().any().any():
+        raise ValueError("Missing model or score")
+    if not data[SCENARIO_METRICS].apply(lambda s: s.between(0, 1)).all().all():
+        raise ValueError("Scores must lie in [0,1]")
+    grouped = data.groupby(["common_case_id", "model"], observed=True)
+    if (set(data["model"]) != set(MODEL_ORDER)
+            or grouped.ngroups != meta["common_case_id"].nunique() * len(MODEL_ORDER)
+            or not grouped.size().eq(3).all()
+            or not grouped["diagram_type"].apply(lambda v: set(v) == set(DIAGRAM_ORDER)).all()
+            or not grouped[["complexity", "domain"]].nunique().eq(1).all().all()):
+        raise ValueError("Expected one of each view for every model and scenario")
+    return grouped[SCENARIO_METRICS].mean().reset_index()
+
+
 def paired_tests(
     cases: pd.DataFrame,
     metric: str,
     subset: str,
 ) -> tuple[dict, list[dict]]:
     """Run a Friedman test and Holm-adjusted paired Wilcoxon tests."""
-    wide = (
-        cases.pivot_table(
-            index="diagram_id",
-            columns="model",
-            values=metric,
-            aggfunc="first",
-            observed=True,
-        )
-        .reindex(columns=MODEL_ORDER)
-        .dropna()
-    )
+    unit = "common_case_id" if subset == "Scenario means" else "diagram_id"
+    wide = cases.pivot(index=unit, columns="model", values=metric).reindex(
+        columns=MODEL_ORDER
+    ).round(12)
+    if wide.isna().any().any():
+        raise ValueError(f"Incomplete model triplet for {subset}: {metric}")
 
     if wide.empty:
         raise ValueError(f"No complete model triplets for {subset}: {metric}")
@@ -202,7 +231,7 @@ def paired_tests(
     k = len(MODEL_ORDER)
 
     # scipy returns NaN when every value is identical across all treatments.
-    all_equal = np.allclose(np.column_stack(arrays), arrays[0][:, None])
+    all_equal = np.all(np.column_stack(arrays) == arrays[0][:, None])
     if all_equal:
         chi_square, friedman_p, kendalls_w = 0.0, 1.0, 0.0
     else:
@@ -228,17 +257,17 @@ def paired_tests(
     for model_a, model_b in combinations(MODEL_ORDER, 2):
         x = wide[model_a].to_numpy(dtype=float)
         y = wide[model_b].to_numpy(dtype=float)
-        differences = x - y
+        differences = np.round(x - y, 12)
 
-        if np.allclose(differences, 0.0):
+        if not np.any(differences):
             statistic, p_value = 0.0, 1.0
         else:
             result = stats.wilcoxon(
-                x,
-                y,
+                differences,
                 zero_method="wilcox",
                 alternative="two-sided",
-                method="auto",
+                correction=False,
+                method="approx",  # asymptotic normal approximation on supported SciPy releases
             )
             statistic = float(result.statistic)
             p_value = float(result.pvalue)
@@ -438,6 +467,10 @@ def main() -> None:
     plots.mkdir(parents=True, exist_ok=True)
 
     cases, models = load_results(args.experiments)
+    metadata = pd.read_csv(Path(__file__).resolve().parents[1] /
+                           "benchmark/metadata/task1_metadata.csv")
+    scenarios = scenario_means(cases, metadata)
+    scenarios.to_csv(results / "scenario_means.csv", index=False)
     cases.to_csv(results / "combined_case_results.csv", index=False)
     models.to_csv(results / "model_level_results.csv", index=False)
 
@@ -520,7 +553,16 @@ def main() -> None:
             f"{complexity} complexity",
         )
 
+    for metric in SCENARIO_METRICS:
+        add_analysis(omnibus_rows, pairwise_rows, scenarios, metric, "Scenario means")
+
     friedman = pd.DataFrame(omnibus_rows)
+    views = friedman["subset"].isin(diagram_subset_labels.values()) & (
+        friedman["metric"] == "uml_understanding_score"
+    )
+    friedman.loc[views, "p_across_views"] = holm_adjust(
+        friedman.loc[views, "friedman_p"].tolist()
+    )
     pairwise = pd.DataFrame(pairwise_rows)
     friedman.to_csv(results / "friedman_tests.csv", index=False)
     pairwise.to_csv(results / "pairwise_wilcoxon_holm.csv", index=False)

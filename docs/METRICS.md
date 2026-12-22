@@ -36,7 +36,9 @@ Sequence messages are compared using order, sender, receiver, normalized label, 
 
 ## 5. Functional-requirement metrics
 
-Requirements use deterministic semantic matching under a fixed threshold/matcher version. One-to-one assignment prevents multiple predictions from matching the same gold requirement. Report requirement precision, recall, F1, and unsupported requirement rate:
+For Task 1 UUAF we deduplicate normalized requirements and use Python difflib.SequenceMatcher(None, prediction, reference).ratio() with the prediction first. A prediction counts as supported if any ratio reaches 0.70. A reference counts as covered if any prediction reaches 0.70. We combine these two proportions with their harmonic mean. This allows many-to-many matches. The ratio measures character similarity. The config file describes the default coded in evaluation/task1/metrics.py.
+
+The Task 1 composite averages four applicable UUAF dimensions for class and use case diagrams and five for sequence diagrams. The legacy 85/15 overall_score in the metric helper is a separate quantity.
 
 `Unsupported Rate = unmatched predicted requirements / predicted requirements`.
 
@@ -46,7 +48,7 @@ When no requirements are predicted, unsupported rate is 0 by convention, while r
 
 - `J = 1` if the raw/recovered output is valid JSON; else `0`.
 - `S = 1` if it conforms to the canonical diagram-specific schema; else `0`.
-- `C = number of required fields present / number of required fields`.
+- `C = number of required top-level keys present / number of required top-level keys`.
 
 `RQ = (J + S + C) / 3`.
 

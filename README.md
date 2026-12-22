@@ -10,6 +10,19 @@ Version 1.0 implements **Task 1: Diagram → Structured UML JSON** for three UML
 
 The benchmark uses diagram-specific canonical schemas and prompts, consistent experimental controls across providers, deterministic normalization, and the UML Understanding Assessment Framework (UUAF) for evaluation.
 
+## Offline replay
+
+The repository contains code, prompts, schemas and summary metadata. The case tree, index and responses travel separately. A checkout suffices for unit tests. For offline replay, supply an extracted data bundle containing the archived records, input snapshots, corrections and score comparisons. No credentials or provider calls are needed.
+
+After installation, run these commands from the repository root. Choose a fresh output path outside the bundle.
+
+~~~sh
+python -B -m scripts.replay_task1 /path/to/bundle --output replay_runs
+python -B -m scripts.analyze_experiments --experiments replay_runs --output replay_results
+~~~
+
+The first command checks the archived responses with the original and corrected references, verifies the scores and exports corrected assessments. Omit --output for a read-only check. The second command calculates per-diagram, per-type, complexity and scenario results. See [analysis](docs/analysis.md) and [metrics](docs/METRICS.md). The bundle's own scripts also reproduce its graphics and supplemental analyses.
+
 ## Current release scope
 
 | Component | Version 1.0 status |
@@ -28,7 +41,7 @@ The benchmark uses diagram-specific canonical schemas and prompts, consistent ex
 
 ```text
 .github/             Continuous-integration workflows
-benchmark/           Benchmark cases, metadata, gold standards, and indexes
+benchmark/           Metadata and schemas with space for separately supplied cases and index
 config/              Model, provider, experiment, and evaluation configuration
 
 docs/                Authoritative benchmark documentation
@@ -90,7 +103,7 @@ Never commit `.env` or expose API keys in experiment artifacts.
 
 ## Validate the repository
 
-Run the environment and benchmark checks before starting an experiment:
+Run the offline tests on the checkout. For live experiments, supply the separate case tree and credentials before running the environment and benchmark checks.
 
 ```bash
 python -m scripts.check_api_environment
@@ -120,12 +133,15 @@ python -m scripts.run_task1 --provider gemini --scope full
 
 A full run requires complete benchmark cases and a valid full-case configuration.
 
-## Evaluate a run
+## Evaluate a new run
 
-```bash
-python -m scripts.evaluate_task1_semantic experiments/<provider>/<run-folder>
-python -m scripts.evaluate_task1_uuaf experiments/<provider>/<run-folder>
+For new predictions, install the corrected case tree and validate it first. This command reads local task1_gold.json files directly. Use scripts.replay_task1 above to check archived and corrected versions side by side.
+
+```sh
+python -m scripts.evaluate_task1_uuaf experiments/PROVIDER/RUN_FOLDER
 ```
+
+The semantic script and the legacy summary use different rules. The semantic and UUAF scripts can overwrite shared assessment and detail files. Use isolated copies if comparing evaluators. Read the UUAF case table for publication scores. Do not mix the other evaluator's diagnostics or weighted summaries with UUAF scores.
 
 ## Reproducing the Statistical Analysis
 
@@ -137,8 +153,9 @@ benchmark analysis pipeline from the repository root:
 python -m scripts.analyze_experiments \
     --experiments experiments \
     --output reproduced_analysis
+```
 
-The evaluator produces case-level scores, diagram-type summaries, detailed matching results, error-analysis files, and descriptive statistics inside the selected run directory.
+The analyzer summarizes the supplied runs. It keeps the legacy output filenames for compatibility. Use the standalone bundle for its complete tables and figures.
 
 ## Reproducibility requirements
 

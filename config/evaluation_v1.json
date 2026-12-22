@@ -4,7 +4,12 @@
   "schema_version": "1.0.0",
   "prompt_version": "1.0.0",
   "evaluation_version": "1.0.0",
-  "requirement_matching": "exact_after_normalization",
+  "requirement_matching": "difflib.SequenceMatcher",
+  "requirement_threshold": 0.70,
+  "requirement_pair_order": ["normalized_prediction", "normalized_reference"],
+  "requirement_assignment": "any_match_in_each_direction",
+  "applies_to": "scripts.evaluate_task1_uuaf",
+  "configuration_role": "describes the implementation, not a runtime switch",
   "normalization": {
     "unicode": true,
     "casefold": true,

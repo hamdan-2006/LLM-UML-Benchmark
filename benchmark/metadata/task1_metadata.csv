@@ -30,34 +30,34 @@ CL010,CASE010,Class,Event Management,Low,4,2,1,0.5
 SQ010,CASE010,Sequence,Event Management,Low,4,3,8,2.6666666666666665
 UC010,CASE010,UseCase,Event Management,Low,3,3,2,0.6666666666666666
 CL011,CASE011,Class,Library,Medium,4,4,3,0.75
-SQ011,CASE011,Sequence,Library,Medium,4,5,8,1.6
+SQ011,CASE011,Sequence,Library,Medium,4,5,9,1.8
 UC011,CASE011,UseCase,Library,Medium,5,7,5,0.7142857142857143
 CL012,CASE012,Class,Healthcare,Medium,4,4,3,0.75
-SQ012,CASE012,Sequence,Healthcare,Medium,4,5,7,1.4
+SQ012,CASE012,Sequence,Healthcare,Medium,4,5,8,1.6
 UC012,CASE012,UseCase,Healthcare,Medium,5,7,5,0.7142857142857143
 CL013,CASE013,Class,Education,Medium,4,4,3,0.75
-SQ013,CASE013,Sequence,Education,Medium,4,5,8,1.6
+SQ013,CASE013,Sequence,Education,Medium,4,5,9,1.8
 UC013,CASE013,UseCase,Education,Medium,5,8,6,0.75
 CL014,CASE014,Class,Retail,Medium,4,4,3,0.75
-SQ014,CASE014,Sequence,Retail,Medium,4,5,8,1.6
+SQ014,CASE014,Sequence,Retail,Medium,4,5,9,1.8
 UC014,CASE014,UseCase,Retail,Medium,5,7,6,0.8571428571428571
 CL015,CASE015,Class,Banking,Medium,4,4,3,0.75
-SQ015,CASE015,Sequence,Banking,Medium,4,5,10,2.0
+SQ015,CASE015,Sequence,Banking,Medium,4,5,11,2.2
 UC015,CASE015,UseCase,Banking,Medium,5,7,6,0.8571428571428571
 CL016,CASE016,Class,Transportation,Medium,4,4,3,0.75
-SQ016,CASE016,Sequence,Transportation,Medium,4,5,8,1.6
+SQ016,CASE016,Sequence,Transportation,Medium,4,5,9,1.8
 UC016,CASE016,UseCase,Transportation,Medium,5,8,7,0.875
 CL017,CASE017,Class,Hospitality,Medium,4,4,3,0.75
-SQ017,CASE017,Sequence,Hospitality,Medium,4,5,7,1.4
+SQ017,CASE017,Sequence,Hospitality,Medium,4,5,8,1.6
 UC017,CASE017,UseCase,Hospitality,Medium,5,8,6,0.75
 CL018,CASE018,Class,Human Resources,Medium,4,4,3,0.75
-SQ018,CASE018,Sequence,Human Resources,Medium,4,5,9,1.8
+SQ018,CASE018,Sequence,Human Resources,Medium,4,5,10,2.0
 UC018,CASE018,UseCase,Human Resources,Medium,5,9,7,0.7777777777777778
 CL019,CASE019,Class,Food Service,Medium,4,4,3,0.75
-SQ019,CASE019,Sequence,Food Service,Medium,4,5,8,1.6
+SQ019,CASE019,Sequence,Food Service,Medium,4,5,9,1.8
 UC019,CASE019,UseCase,Food Service,Medium,5,7,5,0.7142857142857143
 CL020,CASE020,Class,Event Management,Medium,4,4,3,0.75
-SQ020,CASE020,Sequence,Event Management,Medium,4,5,7,1.4
+SQ020,CASE020,Sequence,Event Management,Medium,4,5,8,1.6
 UC020,CASE020,UseCase,Event Management,Medium,5,8,6,0.75
 CL021,CASE021,Class,Library,High,6,10,10,1.0
 SQ021,CASE021,Sequence,Library,High,6,7,11,1.5714285714285714

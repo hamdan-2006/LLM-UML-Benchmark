@@ -29,7 +29,7 @@ Before semantic scoring, the evaluator checks that relationship endpoints refere
 
 ## 4. Matching policy
 
-Exact normalized matching is preferred for named UML elements and relationship tuples. Controlled alias tables MAY resolve documented equivalents (for example, visibility symbols and words). Requirement matching may use a frozen semantic method with one-to-one assignment. Matcher model/version and threshold MUST be reported.
+Task 1 UUAF compares normalized UML elements and relationship tuples exactly. For requirements it uses Python difflib.SequenceMatcher with the normalized prediction first and the normalized reference second. A character similarity ratio of 0.70 or greater qualifies. Multiple items may share a match. Report the matcher and threshold.
 
 ## 5. Case inclusion
 
@@ -41,7 +41,7 @@ Report means by model, diagram type, complexity, and optionally domain. Preserve
 
 ## 7. Statistical analysis
 
-For three or more models evaluated on the same cases, a Friedman test is an appropriate omnibus nonparametric comparison when assumptions and study design support it. Significant results may be followed by paired post-hoc tests with a stated multiplicity correction. Report exact sample size and avoid treating repeated rubric components from one case as independent cases.
+For three or more models evaluated on the same cases, a Friedman test is an appropriate omnibus nonparametric comparison when assumptions and study design support it. Report all three paired contrasts per outcome with Holm adjustment. Treat contrasts from a nonsignificant omnibus family as exploratory. Report exact sample size and avoid treating repeated rubric components from one case as independent cases.
 
 ## 8. Re-evaluation
 

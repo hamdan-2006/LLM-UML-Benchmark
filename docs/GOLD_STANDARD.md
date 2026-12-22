@@ -44,7 +44,7 @@ A requirement should:
 2. identify the system responsibility;
 3. be traceable to visible diagram evidence;
 4. avoid design assumptions beyond the diagram; and
-5. be sufficiently specific for semantic matching.
+5. state the intended behavior precisely enough to evaluate a prediction.
 
 Gold requirements may paraphrase diagram labels into grammatical “shall” statements. They should not introduce security, performance, data retention, validation, or exception behavior unless visible.
 

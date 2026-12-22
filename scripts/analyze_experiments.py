@@ -33,6 +33,11 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+if __package__:
+    from .model_stats import signed_rank
+else:
+    from model_stats import signed_rank
+
 
 MODEL_NAMES = {
     "claude-sonnet-5": "Claude Sonnet 5",
@@ -259,18 +264,7 @@ def paired_tests(
         y = wide[model_b].to_numpy(dtype=float)
         differences = np.round(x - y, 12)
 
-        if not np.any(differences):
-            statistic, p_value = 0.0, 1.0
-        else:
-            result = stats.wilcoxon(
-                differences,
-                zero_method="wilcox",
-                alternative="two-sided",
-                correction=False,
-                method="approx",  # asymptotic normal approximation on supported SciPy releases
-            )
-            statistic = float(result.statistic)
-            p_value = float(result.pvalue)
+        statistic, p_value, nonzero, method = signed_rank(differences)
 
         raw_p_values.append(p_value)
         rows.append(
@@ -280,6 +274,8 @@ def paired_tests(
                 "model_a": model_a,
                 "model_b": model_b,
                 "n_pairs": len(x),
+                "nonzero": nonzero,
+                "method": method,
                 "mean_a": float(np.mean(x)),
                 "mean_b": float(np.mean(y)),
                 "mean_difference_a_minus_b": float(np.mean(differences)),

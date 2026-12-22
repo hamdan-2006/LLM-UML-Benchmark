@@ -29,7 +29,7 @@ Before semantic scoring, the evaluator checks that relationship endpoints refere
 
 ## 4. Matching policy
 
-Task 1 UUAF compares normalized UML elements and relationship tuples exactly. For requirements it uses Python difflib.SequenceMatcher with the normalized prediction first and the normalized reference second. A character similarity ratio of 0.70 or greater qualifies. Multiple items may share a match. Report the matcher and threshold.
+Task 1 UUAF compares normalized UML elements and relationship tuples exactly. For requirements it uses Python difflib.SequenceMatcher with the normalized prediction first and the normalized reference second. A character similarity ratio of 0.70 or greater qualifies. Multiple items may share a match. The one-to-one sensitivity check maximizes the number of matches, then total similarity. The historical prompts ask for visible information and list a functional_requirements field. The schemas allow an empty list and the instructions do not explicitly ask for inference. Interpret this outcome as lexical agreement with the given key. Repeated Class templates and assumptions beyond the image limit its interpretation. Report the matcher and threshold.
 
 ## 5. Case inclusion
 

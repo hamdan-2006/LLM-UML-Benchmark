@@ -23,6 +23,17 @@ python -B -m scripts.analyze_experiments --experiments replay_runs --output repl
 
 The first command checks the archived responses with the original and corrected references, verifies the scores and exports corrected assessments. Omit --output for a read-only check. The second command calculates per-diagram, per-type, complexity and scenario results. See [analysis](docs/analysis.md) and [metrics](docs/METRICS.md). The bundle's own scripts also reproduce its graphics and supplemental analyses.
 
+### Full offline analysis with replication bundle 1.2.0
+
+For all supplementary tables and figures, start in a fresh Python 3.12 environment with a separately supplied, extracted version 1.2.0 bundle. Choose a new destination outside the bundle.
+
+~~~sh
+python -m pip install -r replication/requirements.txt
+python -B replication/reproduce.py --bundle /path/to/bundle --out ../rebuilt
+~~~
+
+This pipeline uses repository code, verifies the supplied manifest and checks the rebuilt results against the archived tables. The [replication guide](replication/README.md) describes the matched tests, alternate scoring rules and limits of the original prompts and reference answers. Benchmark version 1.0.0 identifies the historical inputs. The replay release has its own version.
+
 ## Current release scope
 
 | Component | Version 1.0 status |

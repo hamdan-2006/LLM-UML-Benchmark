@@ -28,6 +28,8 @@ Element sets are evaluated by category: actors, use cases, classes, attributes, 
 
 ## 3. Relationship metrics
 
+For Class scoring the reference implementation keeps endpoint order, including plain associations. In the undirected sensitivity check we also allow a reversal for a plain association, moving each multiplicity with its endpoint. We keep direction for all other links. The main analysis keeps leading visibility markers and enclosing square brackets on guards. Each formatting diagnostic varies a single rule.
+
 A relationship key includes type, normalized endpoints, and applicable qualifiers such as multiplicity, label, role, or direction. Directed relationships are order-sensitive. Undirected associations may use canonical endpoint ordering while preserving endpoint-specific multiplicities.
 
 ## 4. Message metrics

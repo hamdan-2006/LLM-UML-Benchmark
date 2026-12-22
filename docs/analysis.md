@@ -90,7 +90,7 @@ For three models this produces
 
 The three diagrams from one scenario share the same problem and complexity. The pooled comparison ranks models per diagram and is a secondary summary. The scenario analysis averages each model's three scores within a scenario before ranking using common_case_id from benchmark/metadata/task1_metadata.csv. It rejects incomplete sets and mismatched labels. Each diagram type also gives one observation per model in each scenario.
 
-We round score inputs and paired differences to 12 decimal places for ranking. We use tie-corrected Friedman tests and two-sided asymptotic Wilcoxon signed-rank tests, omit zero differences and apply no continuity correction. Holm adjustment covers the three pairs per outcome. A separate adjustment covers the three omnibus composite tests by diagram type. The representation test has few informative blocks, so treat its asymptotic result as a diagnostic.
+We round score inputs and paired differences to 12 decimal places for ranking. We use tie-corrected Friedman tests and two-sided Wilcoxon signed-rank tests. We omit zero differences. Through 12 nonzero pairs we enumerate all sign assignments conditional on the absolute midranks. All ties give p = 1. For larger samples we use the normal approximation without continuity correction. Each pairwise row reports the method and the number of informative differences. Holm adjustment covers the three pairs per outcome. A separate adjustment covers the three omnibus composite tests by diagram type. The representation test has few informative blocks, so treat its asymptotic result as a diagnostic.
 
 ---
 
@@ -223,6 +223,10 @@ where
 - \(k\) is the number of evaluated models
 
 ---
+
+## Replication diagnostics
+
+Use the separate [offline replay](../replication/README.md) to check all 11 scoring conditions and the two diagram rating records. Preserve historical outputs. The corrected reference restores one final reply in each of SQ011–SQ020. It leaves the original alternative branches in place. The guard-order revisions and explicit prompts are proposals for a future run.
 
 ## Pairwise Comparisons
 
